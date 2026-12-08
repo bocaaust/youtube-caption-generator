@@ -1,0 +1,57 @@
+# Python and notebook runtime files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+venv-*/
+.jupyter-env/
+.env
+.env.*
+!.env.example
+
+# Application workspaces and generated results
+colab_caption_workspace/
+youtube_caption_workspace/
+youtube_caption_app/
+youtube_caption_runtime/
+youtube_caption_downloads/
+.youtube_caption_runtime/
+YouTube_Captions/
+model_cache/
+uploads/
+downloads/
+checkpoints/
+exports/
+
+# Audio/video and downloaded model artifacts
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Generated captions, archives and logs
+*.srt
+*.vtt
+*.zip
+*.log
+transcript*.txt
+word_timestamps.json
+captions.json
+run_info.json
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
