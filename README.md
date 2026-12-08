@@ -1,33 +1,95 @@
 # YouTube Caption Generator
 
-Generate timed captions and transcripts from a YouTube video or an audio/video file, using self-contained notebooks and local speech recognition. Existing YouTube captions and paid API keys are not required.
+Make a first draft of timed captions for a YouTube video or your own video file. Captions help deaf and hard of hearing viewers follow speech and important sounds. They also help people watching without sound. Review the draft before sharing it. [Why captions matter](https://www.w3.org/WAI/media/av/captions/).
+
+**The easiest option is Google Colab:** open the notebook in your browser, provide a video, and run it. You do not need to install software on your computer, write code, buy an API key, or already have YouTube captions.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bocaaust/youtube-caption-generator/blob/main/YouTube_Caption_Generator.ipynb)
 
-## Choose a notebook
+## 1. Generate your caption file
 
-| Notebook | Use it for |
+A **notebook** is a page with instructions and runnable boxes called **cells**. A cell's triangular play button runs that box; **Run all** runs the whole page in order.
+
+1. Click **Open in Colab** above. Sign in to Google if prompted.
+2. In **1. Settings**, leave **SOURCE** as **YouTube URL** and paste your video's link into **YOUTUBE_URL**. To use your own MP4 or other audio/video file instead, choose **Upload audio/video**; a file picker appears when you run the notebook.
+3. Leave the language defaults: **Auto detect**, **MIXED_LANGUAGE_VIDEO** checked, **LANGUAGE_OVERRIDE** empty, and **TASK** set to **transcribe**. These create captions in the languages being spoken.
+4. Optionally choose a GPU in **Runtime → Change runtime type** for faster processing. CPU mode also works.
+5. Choose **Runtime → Run all**. If **SAVE_TO_DRIVE** is checked, authorize Google Drive when asked so completed work survives a disconnected session. You can uncheck it before running if you do not want Drive saving.
+6. Wait for setup and transcription to finish. The first run downloads the speech model and packages. Longer videos take longer; progress appears below the cells.
+7. The final cell downloads **captions.srt**. If needed, select **SRT captions** in **DOWNLOAD_FILE** and press that final cell's play button again.
+
+If YouTube refuses the download, switch **SOURCE** to **Upload audio/video**, select your own copy, and run all again. You can also use **Existing file path** for a file already in Drive.
+
+**The SRT is a small text file containing captions and their times.** The notebook creates this file; it does not upload captions to YouTube or change your video.
+
+Want all the results? Choose **ZIP — all results** in the last cell and run that cell again. On [Windows](https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files), right-click the downloaded ZIP and choose **Extract All**. On [Mac](https://support.apple.com/guide/mac-help/zip-and-unzip-files-and-folders-on-mac-mchlp2528/mac), double-click it. Open the extracted folder to find the SRT and other files.
+
+## 2. Check the captions
+
+Watch the video with its captions before publishing. Correct misheard words, names, numbers, missing speech, and lines that appear too early or late. Check that the text is readable and does not hide important information.
+
+The notebook transcribes speech. Add speaker labels where a change of speaker would otherwise be unclear, and useful sound descriptions such as **[door closes]** or **[laughter]** when those sounds matter to understanding the video. It does not identify speakers or add those descriptions automatically. [W3C guidance on reviewing captions](https://www.w3.org/WAI/media/av/captions/).
+
+For YouTube, you can make these corrections in its caption editor after uploading the SRT. If editing the file directly, use a plain-text editor, retain its numbering and time lines, and save as **UTF-8** to preserve accents and other writing systems. [YouTube caption-file guidance](https://support.google.com/youtube/answer/2734698?hl=en).
+
+## 3. Add the captions to YouTube
+
+For a video on a channel you manage, open [YouTube Studio](https://studio.youtube.com/) in a desktop browser:
+
+1. Select **Subtitles** in the left menu and choose the video.
+2. Use the video's existing language row, or select **ADD LANGUAGE** if that language is missing. Under **Subtitles**, choose **ADD** for a new track. If captions already exist, choose **Edit** to update them.
+3. For a new track, choose **Upload file → With timing → Continue**, then select **captions.srt**. The file already includes timing; **With timing** keeps it.
+4. Select **Save** to save the uploaded track. [Official upload instructions](https://support.google.com/youtube/answer/2734796?hl=en).
+5. Use **Edit** for that track to review the text and timing. Adjust a line's time boxes, or choose **Edit timings** if they are hidden. Finish with **Publish**. [Official editing instructions](https://support.google.com/youtube/answer/2734705?hl=en).
+6. Play the published video and turn on **CC** to check the result.
+
+Use the same version of the video you processed. Trimming or rearranging it afterward changes the timing. The notebook processes the whole video, even if its URL includes a start time.
+
+These are **closed captions**: viewers can turn them on or off. On YouTube, viewers can also adjust their appearance, including size and color. Other players offer this when supported. [YouTube caption controls](https://support.google.com/youtube/answer/100078?hl=en&co=GENIE.Platform%3DDesktop).
+
+## Other platforms and permanently visible captions
+
+If your hosting platform accepts **SRT** or **VTT**, open that video's caption/subtitle settings, choose its caption-file import option, select the matching file, and review playback. The menu names depend on the platform.
+
+To make captions permanently visible in a new video file, use a video editor that supports subtitle import and rendering: import the original video, import the SRT as a subtitle track, correct and style it, then export with subtitles **burned into the image**. Check the exported video. These are **open captions** and cannot be switched off; the notebook does not render them into a video. [Open and closed caption definitions](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html).
+
+Captions cover the audio. For viewers who cannot see important visuals, also explain key actions, charts, or on-screen instructions aloud, or provide an appropriately described version. You may share the transcript as a reading alternative and add useful visual descriptions. Captions alone do not make every part of a video accessible. [W3C guidance on visual descriptions](https://www.w3.org/WAI/media/av/description/).
+
+## Languages: the defaults usually need no changes
+
+- **Automatic detection:** leave **LANGUAGE** at **Auto detect** and **LANGUAGE_OVERRIDE** empty.
+- **More than one language:** keep **MIXED_LANGUAGE_VIDEO** checked. The recognizer checks language again in audio windows of up to about 30 seconds. It may miss rapid switches within a window, so review mixed-language passages. The displayed language labels describe initial detections for saved sections, not every language in the video.
+- **Wrong language detected:** choose the actual spoken language in **LANGUAGE**. For a language not shown in the menu, enter its name or code, such as `Spanish` or `es`, in **LANGUAGE_OVERRIDE**. An explicit language choice turns off mixed-language detection. Check **SHOW_SUPPORTED_LANGUAGES** and run all again to see the language list.
+- **Keep the spoken languages:** leave **TASK** at **transcribe**. The output preserves recognized accents and writing systems, including non-Latin text.
+- **One caption track:** when a video switches languages, the SRT keeps the recognized languages together in the same caption track.
+- **Cantonese:** choose **large-v3** or **large-v3-turbo** under **MODEL** for Cantonese transcription. The CPU's automatic **small** model does not support it; the notebook will ask you to change models if needed.
+- **English translation:** **TASK=translate** produces English captions only. Automatic model selection chooses a translation-capable model. [Whisper language and translation guidance](https://github.com/openai/whisper/blob/main/README.md).
+
+To offer both original-language and English captions, download the first SRT, change **TASK** to **translate**, and run all again. Save the new SRT with a different filename, then add it as an **English** caption track in YouTube Studio. Review the translation before publishing.
+
+Recognition quality varies by language and recording. Overlapping voices, music, and unclear speech may need extra corrections.
+
+## Files and resuming
+
+| File | What it is for |
 | --- | --- |
-| [Google Colab](YouTube_Caption_Generator.ipynb) | Run in Colab with form controls, optional Google Drive checkpoints, and browser downloads. |
-| [Standard Jupyter](YouTube_Caption_Generator_Jupyter.ipynb) | Run in JupyterLab or Jupyter Notebook with ordinary Python settings, local checkpoints, and result links. |
+| `captions.srt` | Adding timed captions to YouTube or a compatible editor. |
+| `captions.vtt` | Caption import for web players that accept WebVTT. |
+| `transcript.txt` | Reading the recognized speech without timestamps. |
+| `word_timestamps.json`, `captions.json` | Timing data for software or further editing. |
+| `run_info.json`, `environment/` | Model, settings, and diagnostic information. |
+| `youtube_captions.zip` | All text/data outputs; no source audio or model weights. |
 
-Both notebooks contain the complete application, pinned dependencies, compatibility checks, and caption-formatting tests. No additional source files are needed. The first run downloads packages and model weights.
+If disconnected, reopen the notebook and run all with the same source and settings. Drive-saved sections are reused from `MyDrive/YouTube_Captions`. Without Drive, work survives only while that Colab runtime's files remain. Changing caption layout reuses recognized words; changing recognition settings starts a separate run.
 
-## Google Colab
+## Run on your own computer with Jupyter
 
-1. Click **Open in Colab** above.
-2. Optionally select a GPU under **Runtime → Change runtime type**. CPU mode is supported.
-3. Enter a video URL in `YOUTUBE_URL`.
-4. Choose **Runtime → Run all**. Authorize Google Drive if `SAVE_TO_DRIVE=True`.
-5. Download the results ZIP from the final cell.
+<details>
+<summary>Local installation and platform support</summary>
 
-If YouTube cannot provide the video to that runtime, select **Upload audio/video** or **Existing file path** and supply the media file.
+Use [the Jupyter notebook](YouTube_Caption_Generator_Jupyter.ipynb) with Python **3.12 or 3.13** and the [FFmpeg executable](https://ffmpeg.org/download.html). Linux is verified. Windows x64 and Apple Silicon macOS 14+ have untested CPU paths. The pinned ONNX Runtime package does not support Intel Macs; use Colab or Linux there. Local GPU use requires Linux and an NVIDIA GPU.
 
-## Standard Jupyter
-
-Use Python **3.12 or 3.13** and install the **FFmpeg executable** so that `ffmpeg -version` works in a terminal. Linux is the verified local platform. Windows x64 and Apple Silicon macOS 14+ have untested CPU paths; Intel Macs are not supported by the current pinned ONNX Runtime package. Use the Colab version or a Linux Jupyter environment on an Intel Mac.
-
-Download or clone this repository first. If you already have JupyterLab or Jupyter Notebook, open the Jupyter version in that environment. Otherwise, create a separate environment for Jupyter from the repository folder:
+For Linux, from a terminal:
 
 ```bash
 git clone https://github.com/bocaaust/youtube-caption-generator.git
@@ -38,63 +100,27 @@ python -m pip install jupyterlab
 jupyter lab
 ```
 
-Then:
+Open `YouTube_Caption_Generator_Jupyter.ipynb`, enter the URL or local file path, and choose **Run → Run All Cells**. The last cell links to the result files. No Drive mount is used. Results default to `./YouTube_Captions`; the private application environment defaults to `./youtube_caption_runtime`.
 
-1. Open `YouTube_Caption_Generator_Jupyter.ipynb`.
-2. Set `YOUTUBE_URL`, or select the local-file source and set `MEDIA_PATH`.
-3. Choose **Run → Run All Cells**.
-4. Open or download the files linked in the final cell.
+Both notebooks contain their application and tests. Setup keeps their speech-recognition packages separate from the notebook kernel; a restart is unnecessary. [Jupyter installation guidance](https://jupyter.org/install).
 
-The notebook creates its own isolated speech-recognition environment and leaves the Jupyter kernel's installed packages unchanged. A kernel restart is not required. No Google account or Drive mount is used by the Jupyter version. `OUTPUT_DIRECTORY` defaults to `./YouTube_Captions`, and `RUNTIME_DIRECTORY` defaults to `./youtube_caption_runtime`.
+</details>
 
-## Outputs
+<details>
+<summary>Compatibility, verification, and diagnostic files</summary>
 
-| File | Contents |
-| --- | --- |
-| `captions.srt` | Numbered, timed subtitle cues for subtitle uploads and video editors. |
-| `captions.vtt` | WebVTT captions for web players. |
-| `transcript.txt` | Plain recognized speech without timestamps. |
-| `word_timestamps.json` | Recognized words with approximate start and end times. |
-| `captions.json` | Structured caption text and timing. |
-| `run_info.json` | Source, model revision, settings and checkpoint information. |
-| `youtube_captions.zip` | All text/data outputs and environment diagnostics. Audio and model weights are excluded. |
+The pinned CPU stack was exercised on Linux with Python **3.12.16 and 3.13.5**, including real speech recognition, audio decoding, timing, caption export, checkpoint reuse and recovery. Caption-formatting tests and environment checks run before transcription.
 
-## Settings and resuming
+GPU dependencies were resolved, but development had no GPU for CUDA inference testing. Each notebook tests the selected model on its actual runtime before transcribing new sections. PyAV **16.1.0** is pinned because the tested 19.0.2 release broke faster-whisper 1.2.1's decoding API.
 
-- **Language:** `LANGUAGE="auto"` detects the spoken language; use a language code such as `en` or `es` to specify it.
-- **Task:** `transcribe` preserves the spoken language. `translate` produces English.
-- **Automatic model selection:** transcription uses `large-v3-turbo` on an NVIDIA GPU and `small` on CPU. English translation uses `large-v3` on GPU and `medium` on CPU.
-- **Caption layout:** adjust line width and maximum caption duration. Captions target two lines and preserve unusually long individual words.
-- **Terminology:** `INITIAL_PROMPT` can provide names or specialist terms to help recognition.
-- **Checkpoints:** completed sections are saved and verified. Rerun with the same source and recognition settings to reuse them. Colab checkpoints persist across runtime resets when saved to Drive; Jupyter checkpoints persist on the local filesystem.
+Live YouTube retrieval was attempted but the development environment rejected its TLS certificate chain; downloader integration and local-media processing were tested. Some videos may also be unavailable to a Colab download. Use your media file when needed.
 
-Changing caption layout reuses the recognized words. Changing the model, language, task, device or recognition settings starts a separate transcription run. In Colab, the default Drive folder is `MyDrive/YouTube_Captions`; in Jupyter, results default to a local `YouTube_Captions` folder.
+The default generated folders are excluded from Git. Result ZIPs contain source titles/URLs, settings, and diagnostics that may include local paths; review these before sharing an archive. Clear notebook execution outputs before contributing.
 
-## Compatibility and tested scope
+</details>
 
-The pinned CPU stack was installed and exercised under Python **3.12.16 and 3.13.5** on Linux. Verification covered real speech recognition, audio decoding, silence detection, word timing, caption export, overlapping sections, checkpoint reuse, corrupt-checkpoint recovery, and stale-setting guards. Each notebook includes **18 caption-formatting tests** and executable environment checks.
+## License
 
-The GPU dependency graph was resolved, but CUDA inference was not tested during development because GPU hardware was unavailable. The notebooks run a real inference preflight on the selected model before processing new sections. The local Jupyter CUDA path is for Linux NVIDIA systems; other systems can use CPU mode when compatible wheels are available.
+Copyright © 2026 Austin Lubetkin. Repository code and documentation use the [MIT License](LICENSE). Dependencies and model weights retain their own licenses. This repository includes no source media or model weights.
 
-PyAV **16.1.0** is intentionally pinned because the tested PyAV 19.0.2 release broke faster-whisper 1.2.1's decoding API. The complete selected package versions and model revision are recorded with every run.
-
-Live YouTube retrieval could not be verified in the development environment because that environment rejected the TLS certificate chain. Downloader integration and the local-media fallback were tested. YouTube access restrictions can also prevent individual videos from downloading; use the media-file option in that case. The notebooks process one completed video at a time and ignore URL start-time parameters.
-
-Review generated captions before publishing, especially names, numbers, unclear speech and translated timing. This project does not identify speakers or automatically author sound-effect labels.
-
-## Generated files
-
-Results and checkpoints are kept out of Git by the included `.gitignore`. Result ZIPs include source titles/URLs, settings and environment diagnostics, which may include local filesystem paths. Review those diagnostics before sharing a generated archive. Keep distributed notebook execution outputs cleared when contributing changes.
-
-## License and dependencies
-
-Copyright © 2026 Austin Lubetkin. The code and documentation in this repository are available under the [MIT License](LICENSE). Dependencies and downloaded model weights retain their own licenses; no model weights or source media are included in this repository.
-
-Upstream projects and documentation:
-
-- [faster-whisper](https://github.com/SYSTRAN/faster-whisper)
-- [CTranslate2](https://github.com/OpenNMT/CTranslate2)
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) and its [JavaScript runtime requirements](https://github.com/yt-dlp/yt-dlp/wiki/EJS)
-- [Whisper model and translation guidance](https://github.com/openai/whisper)
-- [FFmpeg](https://ffmpeg.org/download.html)
-- [Jupyter installation](https://jupyter.org/install)
+Built with [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [CTranslate2](https://github.com/OpenNMT/CTranslate2), and [yt-dlp](https://github.com/yt-dlp/yt-dlp). See [yt-dlp's JavaScript runtime guidance](https://github.com/yt-dlp/yt-dlp/wiki/EJS) for downloader details.
